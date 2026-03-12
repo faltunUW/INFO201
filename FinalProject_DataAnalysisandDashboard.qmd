@@ -1,0 +1,227 @@
+---
+title: "Final Project-Data anlysis and Dashboard"
+author: "Ethan Larson, Michael Jiang, Faruk Altun"
+date: 03-11-2026
+format:
+  html:
+    embed-resources: true
+---
+
+## Packages
+
+```{r}
+install.packages("plotly")
+install.packages("ggplot2")
+library(plotly)   
+library(dplyr)
+library(ggplot2)
+library(knitr)
+library(rmarkdown)
+```
+
+## Part 1 introduce Your Topic
+
+#### 1.1: Providing Topical Overview
+
+Social media platforms are now the new public places that we all use to share information, communicate, and publicly identify an opinion. We use many of these different platforms to upload images or share our ideas and thoughts about general or trending news that hapened or happening recently. At the same time these platforms are used to manipulate the society by sharing wrong information, bringing people together around a false news and many more. When we look at the environment we live in and what technology has become, this is a very common and ongoing problem. When social media first started, there were anonymous accounts that were being managed by actual humans hiding behind nicknames and throwing false news but now even that has rised to a new level. There are now automated accounts called "bot accounts" now and they operate in many ways.There are different types of these bots that serves to purposes and creates different types of agendas. Some of them are created to produce creative or entertaining content and some of them are created to spread misinformation and manipulate other legit accounts on the same platform. According to researches, these kind of automated bots are used to manipulate the information, influuence political discussions, and to shape how information spreads on social media platforms. Here is a deep study that shows with numbers and visuals about what is going on with the social media and their users in the link provided here; (<https://demtech.oii.ox.ac.uk/wp-content/uploads/sites/12/2019/09/CyberTroop-Report19.pdf)> and (<https://www.oii.ox.ac.uk/news-events/use-of-social-media-to-manipulate-public-opinion-now-a-global-problem-says-new-report/)>
+
+In this project we wanted to examine two different but related data sets to demonstrate how automation can influence online spaces as it did with Twitter. The first data set "fivethirtyeight/russian-troll-tweets" documented tweets from accounts that are related to the Russian Internet Research Agency(IRA) which were used to organize campaigns to influence politics. The other data set comes from a "Twitter-Bot-Detection" project which displays account level information about Twitter users and bot-like behaviour accounts. We did, by combining these two data sets, analyzed the patterns in follower counts, account activity, regional characteristics, etc to see how bot accounts behave.
+
+Our analysis focuses on three major questions.
+
+First, how do followers vary across different geographic regions? Second, is there a relationship between how many accounts a user follows and how many followers they gain? Third, how are low, medium, and high follower accounts distributed across different regions?
+
+These questions are important because the follower counts and engagement patterns may determine how the influences of these accounts are spread on social media. As we all know, accounts with larger influence circles meaning accounts with more followers have greater ability to lead messages to bigger groups online.
+
+The data sets we found are used to answer these questions in detail as they are published sources. Anyone can access those data sets on github by following the links below. FiveThirtyEight: <https://github.com/fivethirtyeight/russian-troll-tweets/> Twitter Bot Detection: <https://github.com/rrsr28/Twitter-Bot-Detection/blob/main/README.md>
+
+The analysis we are doing here are very important. Finding and creating these data sets also play a crucial role in understanding the social media behaviours and how users on social media platforms get affected by the automated accounts. We can look at that by understanding how many accounts each region usually have, what kind of follower base do they get based on region, etc. Just by looking at these questions we can say that the information that spreads around the regions that could be in the United States and/or in the world can be understood, predicted, and manipulated. Some automated bot accounts are contributing to online entertainment and actual publicly available information sharing but some of those automated accounts are used in different purposes such as, manipulating the ideas of people, spreading wrong information to manage peoples' behaviour and thought. This project aimed to provide insight into how automated accounts behave within social media ecosystem.
+
+### 1.2: Providing Data Context
+
+#### code block for data set-1 use glimpse()
+
+```{r}
+trolls_df <- read.csv("https://raw.githubusercontent.com/fivethirtyeight/russian-troll-tweets/refs/heads/master/IRAhandle_tweets_1.csv")
+glimpse(trolls_df)
+```
+
+### data set 1: Russian Troll Tweets
+
+data set link: <https://github.com/fivethirtyeight/russian-troll-tweets>
+
+The first data set used in this project that was creatd with Russian Troll Tweets that was published by FiveThirtyEight and collected by Clemson University researchers Darren Linvill and Patrick Warren. In this data set, the content is contains the tweets sent from accounts that was later found that they were connected with the Russan Internet Search Agency(IRA). This is a Russian organization known for conducting planned and coordinated influence campaigns in Twitter. After that, Twitter has provided the lists of accounts to the US Congress during the investigation to understand and analyze the foreign interference in social media platforms. The researchers from Cleamson collected the tweets using Social Studio tool owned by Salesforce that helped them with tracking and archiving social media activities associated with those accounts in the list that is given to the US Congress.
+
+Each column in this data set represents a single tweet posted by a single bot account. The data set includes more than 20 collumns and some of these columns that we were interested in this project were the Author, location, follower and following amounts, region, etc. In total, the data set contains 2,970.000+ tweets from 2,848 bot accounts. These tweets are posted between February 2012 and May 2018. And majority of these activities were happened between 2015 and 2017.
+
+One of the advantage of this data set is that these large number of data gathered professionally and provided to the government officials and they let academic researches to analyze the data that was officially identified by Twitter. This is gives us a chance to actually work with real data that is not synthesized, resulting with the opportunity to study coordinated messaging activity by automated bot accounts on a social media platform. However, the data set has limits too. This is because it only includes the data that was publicly identified and shared with Congress. This results in representing a specific subset of accounts rather than the entire bot accounts that is available on social media.
+
+### data set 2: Twitter Bot Detection
+
+#### code block for data set-2 use glimpse()
+
+```{r}
+users_df <- read.csv("https://raw.githubusercontent.com/rrsr28/Twitter-Bot-Detection/heads/main/Datasets/Twitter_Users.csv")
+glimpse(users_df)
+```
+
+### data set 2: Twitter Bot Detection
+
+data set link: <https://github.com/rrsr28/Twitter-Bot-Detection>
+
+Created by Alarfaj, F. K., Ahmad and his colleagues, includes labeling data for Twitter accounts. Its features are follower counts, tweeter frequency, self-reported location, verification status and activity measures. It is designed for machine learning training so that bots can be differentiated from humans. It has thousands of twitter accounts. It is collected between 2015 to 2022. It is capable of bot detection modeling at large scale.
+
+### 1.3: Group Information
+
+Group BG-1, Section 8:30am every Thursday at DEN258 with Lexeigh A. Kolakowski.
+
+#### *Faruk Altun — Geography: Data Science, University of Washington; faltun\@uw.edu*
+
+I was interested in this project not particularly in the data set or what it is telling me but mainly the technicality and what we have learned. This has opened a door for me to be able to work on different data sets that I actually have an interest in. I started as a Business major then I discovered that I do not want to do it anymore because those skills are easy to learn once you have a job. I also did not wanted to do something that is not a specialization but also not too far away from technology. I always had interest in getting more information about something and understanding what is going on with that information. Data Science is the part where I can actually do that. I get to work with data sets, analyze them, configure them and create analytic visualization of those data sets.
+
+#### *Ethan Larson — Informatics, University of Washington; ethlar\@uw.edu*
+
+I am fascinated by this project because Twitter, even more so in recent years, has become the stage for so much political/social/cultural influence. Despite that, there has not been much scrutiny of Twitters algorithms until relatively recently. If we can take a pool of bots, good and bad and all around and determine the trends among them that boost or harm their success in the algorithm, then we can discover which factors most easily sway the tides of influence. That's why this is so fascinating to me; a single change or decision from long back will have far reaching ramifications than the original engineer could have ever known.
+
+#### *Michael Jiang **—** University of Washington; mj0704\@uw.edu*
+
+I am interested in this project because social media plays an important role in shaping people’s thinking, beliefs and their response to political and social issues. Platforms like Twitter is a place for open discussion. But they can also be used for spreading misleading information and manipulate public opinion. Therefore, it is important to understand how organized online campaigns, troll accounts and automated bots can influence conversation which are unnoticed by many users. This topic is meaningful as pervasive misinformation online can affect trust and discourages honest public communication and may even harm democracy. I am also interested in this topic because it combines social issues with data analysis. Using data analysis to identify harmful online behaviors that are hard to detect manually is very meaningful. If the analysis succeeds in discovering meaningful patterns of harmful online behaviors, we can apply this techniques to detect other harmful behaviors online as well.
+
+#### *Then now, we full join the two data sets, matching up the names of the columns.*
+
+```{r}
+joined_df <- full_join(trolls_df, users_df, by = c("author" = "Twitter_User_Name",   "following"="Following", "followers"="Followers", "region"="Location"))
+glimpse(joined_df)
+```
+
+*It may be hard to tell, but we know it worked as the size of the two data sets (243,891 and 96) have been added together to make our new row size of 243,987.*
+
+### Codebook and Column Information
+
+data set 1 consists of nearly 3 million tweets sent between 2012 and 2018 from Twitter accounts linked to the Russian Internet Research Agency (IRA). The data was shared by FiveThirtyEight and originally collected by Clemson University researchers Darren Linvill and Patrick Warren using Salesforce’s Social Studio tool. The list of accounts was based on official handles that Twitter provided to the U.S. Congress in 2017 and 2018. Because the data set is grounded in academic research and government-released information, it represents a credible and real-world record of coordinated social media activity. Each row represents a single tweet and includes metadata such as the author, region, language, follower count, and publish date, which allows us to analyze patterns in troll account behavior.
+
+We were unable to locate an official codebook for the second data set. Because the data set was compiled from publicly available social media metadata, formal documentation was not provided. We relied on column names and contextual knowledge to interpret the variables.
+
+### Key Variables for Analysis
+
+followers — The number of followers the account has.
+
+following — The number of accounts this account is following.
+
+region — Self-reported location. (Is often inaccurate.)
+
+follower_status — Thirds Quantile representation of follower count; lower third, middle third, upper third.
+
+avg_followers — For summary data, represents the average follower account of a group.
+
+total_accounts — Total accounts in data set.
+
+The most relevant variables for our analysis include followers, following, region, and follower_status, total_accounts. The followers variable captures account popularity, while region allows us to examine geographic location/region. We also created a derived variable called follower_status to categorize accounts into Low, Medium, and High follower groups, which helps simplify comparisons across different popularity levels.
+
+### 150-Word Bias Statement
+
+While the data set we have is very big and highly documented with various classifying variables and information on the different sources, there could still be bias present. Bias might come in with Salesforce's Social Studio tool that was used when collecting and classifying or filtering out data, and possibly by the researchers themselves. Furthermore, there could be bias present in the pools that information was taken from, since the first data set consists of only IRA-linked accounts. Twitter provided this information to congress, so there could definitely be a skewed data set based on what kind of information Twitter wanted to provide Congress. In the second data set, we know that there's only publically available social media metadata, so there is bias towards the type of posts that are publically available. This is also a bias worth considering. For the second data set, since we didn't have as much documentation, there could be unknown biases affecting our data as well.
+
+#### *Created a new column dividing followers rates in 3 categories as high, medium, and low in order to classify them by their popularity which gave us a clearer comparison category.*
+
+```{r}
+joined2_df <- joined_df |>
+  mutate(
+    follower_status = case_when(
+      followers < quantile(followers, 0.33, na.rm = TRUE) ~ "Low",
+      followers < quantile(followers, 0.66, na.rm = TRUE) ~ "Medium",
+      TRUE ~ "High")
+  )
+
+glimpse(joined2_df)
+```
+
+#### *Created a summarized data set by grouping the data by region, language, and follower status to calculate average followers, average following, and the number of observations per group.*
+
+```{r}
+summary_df <- joined2_df |>
+  
+  group_by(region, language, follower_status) |>
+  summarize(
+    avg_followers = mean(followers, na.rm = TRUE),
+    avg_following = mean(following, na.rm = TRUE),
+    total_accounts = n(),
+    .groups = "drop"
+  )
+summary_df
+glimpse(summary_df)
+
+```
+
+#### *Q1: What is the follower distribution of accounts?*
+
+```{r}
+ggplot(joined2_df, aes(followers)) +
+  geom_histogram(boundary = 0) +
+  scale_x_log10() +
+  labs(     
+    title = "Follower count frequency distribution",     
+    x = " Followers",     
+    y = "Number of accounts"
+    ) +    
+  theme_minimal() +   
+  theme(axis.text.y = element_text(size = 4))
+```
+
+From here we can see that of the accounts highlighted,
+
+#### *Q2: What is the following count distribution across accounts?*
+
+```{r}
+ggplot(joined2_df, aes(following)) +   
+  geom_histogram(boundary = 0) +   
+  scale_x_log10() +   
+  labs(          
+    title = "Following count frequency distribution",          
+    x = "Accounts they are following",          
+    y = "Number of accounts"     
+    ) +       
+  theme_minimal() +      
+  theme(axis.text.y = element_text(size = 4))
+```
+
+\# write trend in data
+
+#### *Q3: How do followers correlate with region?*
+
+```{r}
+interactive_plot <-
+  ggplot(summary_df, aes(x= total_accounts, y = region, color = follower_status,text = paste(
+      "Region:", region,
+      "<br>Language:", language,
+      "<br>Follower Status:", follower_status,
+      "<br>Average Followers:", round(avg_followers, 2),
+      "<br>Average Following:", round(avg_following, 2),
+      "<br>Total Accounts:", total_accounts))
+  ) +
+  geom_point(size = 1) +
+    scale_x_log10() +
+  labs(
+    title = "Follower Levels by Language and Region",
+    x = "Accounts",
+    y = "Region",
+    color = "Follower Level"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 4),
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 4)
+  )
+
+ggplotly(interactive_plot, tooltip = "text")
+```
+
+### III: A conclusion section of summary takeaways.
+
+-   In our analysis there were several key patterns related to the accounts behavior across regions and language. Firstly follower levels vary based on different region and language. Regions with accounts tweeting in English tends to have mid or high follower accounts compared to other languages. this helps us to understand the first big picture question about how follower counts depends on geograpically and shows patterns that makes languages' importance in audience reach and visibility.
+
+-   The distribution shows that many of the accounts fall into low follower status category. Even though only small number of account reach high follower counts, it indicates to us that the influence is not distributed evenly. Small number of accounts gaining high number of followers and rest of the many other followers falls into low volume accounts. This helps us with how the accounts are distributed in their status.
+
+-   One other thing to consider is that our data relies only on two available datasets and these are some targeted accounts that are gathered as Russian troll accounts identified by Twitter and researches in the US. If it was relied on publically available including all the automated bot accounts it may have given us a different graphics and results.
+
+-   For future projects, we may do our research with including more datasets from different realities. We may compare human accounts that are verified and other automated bot accounts. We may compare different platforms and how the troll accounts(automated bot) are acting and what influence they have in what languages and regions mostly and compare that to Twitter.
