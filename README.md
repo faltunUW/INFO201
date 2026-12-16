@@ -17,7 +17,7 @@ The project examines Twitter account and bot activity, including follower counts
 - [Quarto source](final-project/FinalProject_DataAnalysisandDashboard.qmd)
 - [Rendered report and dashboard](final-project/FinalProject_DataAnalysisandDashboard.html)
 
-The final project was originally maintained in [Final-Group-Project-twitter-bot-analysis-dashboard](https://github.com/faltunUW/Final-Group-Project-twitter-bot-analysis-dashboard). It was consolidated here with its original commit history and author credits preserved.
+The final project was consolidated into this course repository with its complete original commit history and author credits preserved.
 
 ## Repository contents
 
